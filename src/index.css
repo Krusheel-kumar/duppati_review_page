@@ -36,11 +36,57 @@ button {
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes heroPanZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.055);
+  }
+}
+
+@keyframes medallionPop {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes logoFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+    box-shadow:
+      0 0 0 4px #faf3e6,
+      0 10px 24px -6px rgba(107, 68, 35, 0.16);
+  }
+  50% {
+    transform: translateY(-3px);
+    box-shadow:
+      0 0 0 4px #faf3e6,
+      0 16px 30px -6px rgba(194, 120, 10, 0.22);
+  }
+}
+
+@keyframes cardShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  35%,
+  100% {
+    transform: translateX(220%) skewX(-18deg);
   }
 }
 
@@ -63,45 +109,47 @@ button {
 .hero-banner {
   position: relative;
   width: 100%;
-  height: 23dvh;
-  min-height: 165px;
-  max-height: 210px;
+  height: 25dvh;
+  min-height: 180px;
+  max-height: 225px;
   overflow: hidden;
   flex-shrink: 0;
-  border-bottom-left-radius: 28px;
-  border-bottom-right-radius: 28px;
-  box-shadow: 0 10px 28px -8px rgba(107, 68, 35, 0.16);
+  border-bottom-left-radius: 26px;
+  border-bottom-right-radius: 26px;
+  box-shadow: 0 10px 26px -8px rgba(107, 68, 35, 0.15);
 }
 
 .hero-banner-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 45%;
+  object-position: center 44%;
   display: block;
   filter: contrast(1.04) saturate(1.06);
+  animation: heroPanZoom 16s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .container {
   width: 100%;
-  max-width: 420px;
+  max-width: 410px;
   padding: 0 16px;
   margin: 0 auto;
 }
 
-/* Focal-Point Ringed Pill Medallion */
+/* Compact Focal-Point Ringed Pill Medallion */
 .profile-card {
   position: relative;
   text-align: center;
-  margin-top: -50px;
-  margin-bottom: 16px;
+  margin-top: -38px;
+  margin-bottom: 14px;
 }
 
 .logo-transparent-wrap {
-  width: 226px;
-  height: 100px;
-  margin: 0 auto 10px;
-  padding: 12px 24px;
+  width: 176px;
+  height: 76px;
+  margin: 0 auto 8px;
+  padding: 8px 18px;
   border-radius: 999px;
   display: flex;
   align-items: center;
@@ -109,14 +157,18 @@ button {
   background: #ffffff;
   border: 1px solid rgba(194, 120, 10, 0.24);
   box-shadow:
-    0 0 0 5px #faf3e6,
-    0 14px 30px -6px rgba(107, 68, 35, 0.18);
+    0 0 0 4px #faf3e6,
+    0 10px 24px -6px rgba(107, 68, 35, 0.16);
+  animation:
+    medallionPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both,
+    logoFloat 4.5s ease-in-out 0.6s infinite;
+  will-change: transform;
 }
 
 .logo-transparent-img {
   width: 100%;
   height: auto;
-  max-height: 86px;
+  max-height: 58px;
   object-fit: contain;
   display: block;
   mix-blend-mode: multiply;
@@ -128,8 +180,8 @@ button {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  max-width: 140px;
-  margin: 0 auto 10px;
+  max-width: 120px;
+  margin: 0 auto 8px;
 }
 
 .brand-divider-line {
@@ -139,11 +191,11 @@ button {
 }
 
 .brand-divider-dot {
-  width: 5px;
-  height: 5px;
+  width: 4px;
+  height: 4px;
   border-radius: 999px;
   background: var(--gold);
-  opacity: 0.7;
+  opacity: 0.75;
 }
 
 .profile-name-row {
@@ -151,14 +203,14 @@ button {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .profile-name {
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: 21px;
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   color: var(--espresso);
 }
 
@@ -170,52 +222,53 @@ button {
 }
 
 .profile-tagline {
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 12.5px;
+  line-height: 1.45;
   color: var(--taupe);
-  max-width: 310px;
-  margin: 0 auto 12px;
+  max-width: 300px;
+  margin: 0 auto 10px;
 }
 
 .profile-meta {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: 5px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--taupe);
-  background: rgba(255, 253, 249, 0.72);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 253, 249, 0.78);
+  backdrop-filter: blur(10px);
   border: 1px solid rgba(139, 94, 52, 0.14);
-  padding: 5px 13px;
+  padding: 4px 12px;
   border-radius: 999px;
   box-shadow: 0 2px 8px rgba(107, 68, 35, 0.04);
 }
 
-/* 2x2 Bento Grid */
+/* 2x2 Compact Bento Grid */
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 13px;
+  gap: 11px;
 }
 
 .bento-card {
   position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 140px;
-  padding: 14px 15px;
-  border-radius: 24px;
-  background: rgba(255, 253, 249, 0.84);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  min-height: 128px;
+  padding: 13px 14px;
+  border-radius: 20px;
+  background: rgba(255, 253, 249, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(139, 94, 52, 0.14);
   box-shadow:
-    0 10px 26px -8px rgba(107, 68, 35, 0.09),
+    0 8px 22px -8px rgba(107, 68, 35, 0.08),
     0 1px 2px rgba(107, 68, 35, 0.03),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  animation: fadeSlideUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   transition:
     transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.22s ease,
@@ -223,17 +276,17 @@ button {
     background 0.22s ease;
 }
 
-.bento-card:nth-child(1) { animation-delay: 0.05s; }
-.bento-card:nth-child(2) { animation-delay: 0.1s; }
-.bento-card:nth-child(3) { animation-delay: 0.15s; }
-.bento-card:nth-child(4) { animation-delay: 0.2s; }
+.bento-card:nth-child(1) { animation-delay: 0.06s; }
+.bento-card:nth-child(2) { animation-delay: 0.12s; }
+.bento-card:nth-child(3) { animation-delay: 0.18s; }
+.bento-card:nth-child(4) { animation-delay: 0.24s; }
 
 .bento-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   background: rgba(255, 255, 255, 0.97);
   border-color: rgba(194, 120, 10, 0.4);
   box-shadow:
-    0 16px 34px -8px rgba(107, 68, 35, 0.15),
+    0 14px 30px -8px rgba(107, 68, 35, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
@@ -245,14 +298,29 @@ button {
   background: linear-gradient(155deg, rgba(255, 254, 250, 0.98) 0%, rgba(255, 243, 217, 0.94) 100%);
   border: 1.5px solid rgba(194, 120, 10, 0.38);
   box-shadow:
-    0 14px 32px -8px rgba(194, 120, 10, 0.18),
+    0 12px 28px -8px rgba(194, 120, 10, 0.18),
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.bento-card.featured::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  animation: cardShimmer 5.5s ease-in-out 1s infinite;
+  pointer-events: none;
 }
 
 .bento-card.featured:hover {
   border-color: var(--gold);
   box-shadow:
-    0 18px 38px -8px rgba(194, 120, 10, 0.26),
+    0 16px 34px -8px rgba(194, 120, 10, 0.26),
     inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
@@ -261,33 +329,33 @@ button {
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .bento-icon-box {
-  width: 48px;
-  height: 48px;
-  border-radius: 15px;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: #ffffff;
   border: 1px solid rgba(139, 94, 52, 0.12);
   box-shadow:
-    0 5px 14px rgba(107, 68, 35, 0.08),
+    0 4px 10px rgba(107, 68, 35, 0.07),
     inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 .bento-card.featured .bento-icon-box {
   border-color: rgba(194, 120, 10, 0.28);
   box-shadow:
-    0 6px 16px rgba(194, 120, 10, 0.16),
+    0 5px 14px rgba(194, 120, 10, 0.16),
     inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 .bento-arrow {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 999px;
   display: flex;
   align-items: center;
@@ -314,29 +382,29 @@ button {
 
 .bento-badge {
   display: inline-block;
-  font-size: 9px;
+  font-size: 8.5px;
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  padding: 2px 7px;
+  padding: 2px 6.5px;
   border-radius: 999px;
   background: rgba(194, 120, 10, 0.11);
   color: #9a5806;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .bento-title {
   font-family: var(--font-display);
-  font-size: 15.5px;
+  font-size: 14.5px;
   font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.25;
+  line-height: 1.22;
   color: var(--espresso);
-  margin-bottom: 3px;
+  margin-bottom: 2px;
 }
 
 .bento-subtitle {
-  font-size: 12px;
+  font-size: 11.5px;
   line-height: 1.35;
   color: var(--taupe);
   white-space: nowrap;
@@ -346,28 +414,28 @@ button {
 
 /* Footer */
 .footer {
-  margin-top: 18px;
+  margin-top: 15px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+  gap: 6px;
+  animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
 }
 
 .share-pill-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 9px 18px;
+  gap: 6px;
+  padding: 7px 16px;
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--taupe);
-  background: rgba(255, 253, 249, 0.84);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 253, 249, 0.86);
+  backdrop-filter: blur(10px);
   border: 1px solid rgba(139, 94, 52, 0.16);
-  box-shadow: 0 4px 12px rgba(107, 68, 35, 0.05);
+  box-shadow: 0 3px 10px rgba(107, 68, 35, 0.05);
   cursor: pointer;
   transition: transform 0.18s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
@@ -380,13 +448,13 @@ button {
 }
 
 .footer-copy {
-  font-size: 11.5px;
+  font-size: 11px;
   letter-spacing: 0.01em;
   color: #8a7768;
 }
 
 .footer-credit {
-  font-size: 11px;
+  font-size: 10.5px;
   color: #9c8878;
 }
 
@@ -417,23 +485,33 @@ button {
   z-index: 60;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .hero-banner-img,
+  .logo-transparent-wrap,
+  .bento-card,
+  .bento-card.featured::after,
+  .footer {
+    animation: none;
+  }
+}
+
 @media (max-width: 375px) {
   .bento-grid {
-    gap: 10px;
+    gap: 9px;
   }
 
   .bento-card {
-    padding: 14px;
-    min-height: 142px;
-    border-radius: 20px;
+    padding: 12px;
+    min-height: 120px;
+    border-radius: 18px;
   }
 
   .bento-icon-box {
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
   }
 
   .bento-title {
-    font-size: 14.5px;
+    font-size: 14px;
   }
 }

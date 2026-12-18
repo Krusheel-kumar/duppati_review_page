@@ -1,7 +1,7 @@
 import { ArrowUpRight, BadgeCheck, MapPin, Share2 } from 'lucide-react';
 import { useState } from 'react';
 import logoImg from '../images/32962.png';
-import storeHeroImg from '../images/Duppati Cozy Home textile haven.png';
+import storeHeroImg from '../images/store-hero.jpg';
 import IconResolver from './components/IconResolver';
 import { DEFAULT_LINKS, DEFAULT_PROFILE } from './data/linksData';
 
@@ -37,23 +37,27 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      {/* Top 20% Store Hero Banner */}
+      {/* Top Store Hero Banner */}
       <div className="hero-banner" aria-hidden="true">
         <img
           src={storeHeroImg}
           alt=""
           className="hero-banner-img"
+          fetchpriority="high"
+          decoding="async"
         />
       </div>
 
       <main className="container">
-        {/* Transparent Floating Logo & Brand Header */}
+        {/* Ringed Pill Logo & Brand Header */}
         <section className="profile-card">
           <div className="logo-transparent-wrap">
             <img
               src={logoImg}
               alt={`${DEFAULT_PROFILE.name} Logo`}
               className="logo-transparent-img"
+              fetchpriority="high"
+              decoding="async"
             />
           </div>
 
